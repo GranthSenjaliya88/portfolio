@@ -113,7 +113,7 @@ export default function Hero({ onOpenResume }) {
             <div className="portrait-meta-strip">
               <div>
                 <span className="tech-type portrait-meta-label">Academic Track</span>
-                <span className="portrait-meta-value">B.Tech CSE · CHARUSAT (2022 - 2026)</span>
+                <span className="portrait-meta-value">B.Tech CSE · CHARUSAT (2025 - 2029)</span>
               </div>
               <a
                 href="https://github.com/GranthSenjaliya88"

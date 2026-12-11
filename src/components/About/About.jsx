@@ -2,7 +2,7 @@ import { ArrowUpRightIcon } from "../Icons";
 import SectionHeading from "../SectionHeading/SectionHeading";
 
 const specs = [
-  { label: "Education", value: "B.Tech CSE · CHARUSAT (2022 - 2026)" },
+  { label: "Education", value: "B.Tech CSE · CHARUSAT (2025 - 2029)" },
   { label: "Software Stack", value: "C, C++, Java, JavaScript, Responsive Web" },
   { label: "Embedded & IoT", value: "ESP32, ESP8266, Arduino, Relays & Sensors" },
   { label: "CS Fundamentals", value: "DSA, Object-Oriented Design, OS, Databases" },
