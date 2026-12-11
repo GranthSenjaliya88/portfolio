@@ -52,19 +52,18 @@ export function useGsapReveal(scopeRef) {
         );
       });
 
-      // 3. Fact cards staggered cascade
-      const factsGrid = scopeRef.current?.querySelector(".facts-grid");
+      // 3. Specification ledger staggered cascade
+      const factsGrid = scopeRef.current?.querySelector(".facts-ledger");
       if (factsGrid && factsGrid.getBoundingClientRect().top >= window.innerHeight) {
         gsap.fromTo(
-          factsGrid.querySelectorAll(".fact-card"),
-          { opacity: 0, y: 30, scale: 0.94 },
+          factsGrid.querySelectorAll(".facts-ledger-item"),
+          { opacity: 0, y: 20 },
           {
             opacity: 1,
             y: 0,
-            scale: 1,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: "back.out(1.4)",
+            duration: 0.55,
+            stagger: 0.08,
+            ease: "power2.out",
             scrollTrigger: { trigger: factsGrid, start: "top 90%", once: true },
           },
         );
@@ -106,17 +105,34 @@ export function useGsapReveal(scopeRef) {
       }
 
       // 6. Project cards staggered cascade
-      const projectList = scopeRef.current?.querySelector(".project-list");
+      gsap.utils.toArray(".featured-project-card", scopeRef.current).forEach((featuredProject) => {
+        if (featuredProject.getBoundingClientRect().top >= window.innerHeight) {
+          gsap.fromTo(
+            featuredProject,
+            { opacity: 0, y: 36, scale: 0.98 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.75,
+              ease: "power3.out",
+              scrollTrigger: { trigger: featuredProject, start: "top 88%", once: true },
+            },
+          );
+        }
+      });
+
+      const projectList = scopeRef.current?.querySelector(".secondary-projects-grid");
       if (projectList && projectList.getBoundingClientRect().top >= window.innerHeight) {
         gsap.fromTo(
-          projectList.querySelectorAll(".project-row"),
-          { opacity: 0, y: 45, scale: 0.96 },
+          projectList.querySelectorAll(".project-bento-card"),
+          { opacity: 0, y: 36, scale: 0.97 },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.8,
-            stagger: 0.16,
+            duration: 0.75,
+            stagger: 0.14,
             ease: "power3.out",
             scrollTrigger: { trigger: projectList, start: "top 88%", once: true },
           },

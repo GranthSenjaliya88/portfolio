@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, ExternalLink, X } from "lucide-react";
+import { ArrowUpRightIcon, CloseIcon, DownloadIcon } from "../Icons";
 import { educationItems } from "../../data/education";
+import { projects } from "../../data/projects";
 
 export default function ResumeModal({ isOpen, onClose, returnFocusRef }) {
   const closeRef = useRef(null);
@@ -33,7 +34,6 @@ export default function ResumeModal({ isOpen, onClose, returnFocusRef }) {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKey);
       requestAnimationFrame(() => {
-        // A mobile-menu link is removed when the menu closes.
         const trigger = returnFocusRef.current;
         if (trigger?.isConnected && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
         else document.querySelector('[aria-controls="mobile-menu"]')?.focus({ preventScroll: true });
@@ -45,10 +45,10 @@ export default function ResumeModal({ isOpen, onClose, returnFocusRef }) {
     <AnimatePresence>
       {isOpen && (
         <motion.div className="resume-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-          <motion.div ref={dialogRef} data-lenis-prevent className="resume-dialog" role="dialog" aria-modal="true" aria-labelledby="resume-title" initial={{ opacity: 0, y: 40, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: .98 }} transition={{ ease: [.16, 1, .3, 1] }}>
+          <motion.div ref={dialogRef} data-lenis-prevent className="resume-dialog" role="dialog" aria-modal="true" aria-labelledby="resume-title" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.25 }}>
             <div className="resume-dialog-head">
-              <div><span className="tech-type">Résumé / Profile</span><h2 id="resume-title" className="display-type">Granth Senjaliya</h2></div>
-              <button ref={closeRef} onClick={onClose} aria-label="Close resume"><X /></button>
+              <div><span className="tech-type">Resume / Profile</span><h2 id="resume-title" className="display-type">Granth Senjaliya</h2></div>
+              <button ref={closeRef} onClick={onClose} aria-label="Close resume"><CloseIcon size={18} /></button>
             </div>
             <div className="resume-dialog-body">
               <p className="resume-intro">Computer Science Engineering student at CHARUSAT, focused on programming, web development, data structures, and connected hardware.</p>
@@ -56,11 +56,11 @@ export default function ResumeModal({ isOpen, onClose, returnFocusRef }) {
                 <div><span className="tech-type resume-label">Education</span><strong>{university.institution}</strong><p>{university.degree} · {university.field}</p><small>{university.period} · {university.batch}</small></div>
                 <div><span className="tech-type resume-label">Core stack</span><p>C · C++ · Java · JavaScript · HTML5 · CSS3 · Arduino · ESP32 · Git · Figma</p></div>
               </div>
-              <div><span className="tech-type resume-label">Selected work</span><ol className="resume-project-list"><li>ESP32 Voice Controlled Home Automation</li><li>Farmer Guide Website</li><li>Digital Voting System</li></ol></div>
+              <div><span className="tech-type resume-label">Selected work</span><ol className="resume-project-list">{projects.map((p) => (<li key={p.id}>{p.subtitle ? `${p.title} — ${p.subtitle}` : p.title}</li>))}</ol></div>
             </div>
             <div className="resume-dialog-actions">
-              <a href="./Granth_Senjaliya_Resume.pdf" download><Download size={17} /> Download PDF</a>
-              <a href="./Granth_Senjaliya_Resume.pdf" target="_blank" rel="noreferrer"><ExternalLink size={17} /> Open PDF</a>
+              <a href="./Granth_Senjaliya_Resume.pdf" download><DownloadIcon size={16} /> Download PDF</a>
+              <a href="./Granth_Senjaliya_Resume.pdf" target="_blank" rel="noopener noreferrer"><ArrowUpRightIcon size={16} /> Open PDF</a>
             </div>
           </motion.div>
         </motion.div>

@@ -29,6 +29,7 @@ export default defineConfig({
   },
   build: {
     manifest: true,
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
         manualChunks(id) {

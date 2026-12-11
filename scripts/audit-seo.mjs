@@ -20,6 +20,8 @@ assert.equal(meta("twitter:url")[0].content, origin);
 assert.ok(!/noindex|nofollow/i.test(meta("robots")[0].content));
 assert.equal(meta("google-site-verification").length, 1, "Keep the verified Google property tag");
 assert.equal(meta("google-site-verification")[0].content, "X8M8xKdMRK4MTMiuL_-hMyIffQ5YgmYQ-l6tqN1qAU0");
+assert.equal(meta("referrer")[0]?.content, "strict-origin-when-cross-origin", "Referrer policy meta tag required");
+assert.ok(metas.some((m) => m["http-equiv"] === "Content-Security-Policy" && m.content?.includes("script-src 'self'")), "Strict production CSP meta tag required");
 assert.ok(!html.includes("chatgpt.site") && !html.includes("REPLACE THIS") && !html.includes("MY_WEBSITE_URL"));
 const schema = JSON.parse(head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const profilePage = schema["@graph"].find((node) => node["@type"] === "ProfilePage");

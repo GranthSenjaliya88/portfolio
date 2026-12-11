@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, GraduationCap, School, Sparkles } from "lucide-react";
+import { ArrowUpRightIcon } from "../Icons";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import { educationItems } from "../../data/education";
 
@@ -8,14 +8,13 @@ export default function Education() {
       <SectionHeading
         index="04"
         eyebrow="Academic Journey"
-        title={<><span id="journey-title">Continuous learning.</span><br />Hands-on practice.</>}
-        description="Formal computer science education and the hands-on engineering running alongside it."
+        title={<><span id="journey-title">Continuous learning.</span><br /><em>Hands-on practice.</em></>}
+        description="Formal computer science education and the practical engineering work built alongside it."
       />
 
       <div className="journey-layout">
-        {/* Academic Progression Cards */}
         <div className="education-stack">
-          {educationItems.map((item) => {
+          {educationItems.map((item, index) => {
             const isActive = item.status === "active";
             return (
               <article
@@ -24,13 +23,7 @@ export default function Education() {
                 key={item.id}
               >
                 <div className="education-card-header">
-                  <div className="education-card-icon-wrap">
-                    {item.type === "university" ? (
-                      <GraduationCap size={22} className="text-purple-400" />
-                    ) : (
-                      <School size={20} className="text-blue-400" />
-                    )}
-                  </div>
+                  <span className="tech-type education-index">0{index + 1}</span>
                   <div className="education-card-title-group">
                     <div className="education-header-top">
                       <h3 className="display-type education-institution">
@@ -41,25 +34,16 @@ export default function Education() {
                       </span>
                     </div>
                     <p className="education-degree-text">
-                      {item.degree} · <span className="text-gray-300">{item.field}</span>
+                      {item.degree} · <span>{item.field}</span>
                     </p>
                   </div>
                 </div>
 
                 <div className="education-card-body">
                   <div className="education-status-row">
-                    <span className="education-status-pill tech-type">
-                      {isActive ? (
-                        <>
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                          <span className="text-emerald-300">{item.statusLabel}</span>
-                        </>
-                      ) : (
-                        <>
-                          <CheckCircle2 size={13} className="text-cyan-400" />
-                          <span className="text-cyan-300">{item.statusLabel}</span>
-                        </>
-                      )}
+                    <span className="education-status-pill tech-type" data-active={isActive}>
+                      {isActive && <span className="status-dot" aria-hidden="true" />}
+                      {item.statusLabel}
                     </span>
                     <span className="education-batch-badge tech-type">
                       {item.batch}
@@ -81,27 +65,21 @@ export default function Education() {
           })}
         </div>
 
-        {/* Aside Theory & Practice Card */}
         <aside className="journey-aside gsap-reveal">
-          <div className="journey-aside-icon">
-            <School size={38} strokeWidth={1.6} />
-          </div>
-          <span className="tech-type journey-aside-kicker">
-            <Sparkles size={14} className="text-pink-400" /> Continuous Practice
-          </span>
+          <span className="tech-type journey-aside-kicker">Continuous Practice</span>
           <h3 className="display-type">
-            Theory becomes useful when it survives contact with a project.
+            Putting coursework to work in real builds.
           </h3>
           <p>
-            Coursework, algorithmic problem solving, web engineering, and embedded IoT builds all live in the same continuous loop: understand concepts, build implementations, test constraints, and refine.
+            Coursework, algorithmic problem solving, web engineering, and embedded IoT projects share one workflow: learn the concept, write the code or wire the circuit, test edge cases, and refine.
           </p>
           <a
             href="https://leetcode.com/u/Granth88/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="journey-aside-btn"
           >
-            <GraduationCap size={18} /> Problem-Solving Profile <ArrowUpRight size={17} />
+            Problem-Solving Profile <ArrowUpRightIcon size={15} />
           </a>
         </aside>
       </div>
